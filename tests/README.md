@@ -63,7 +63,7 @@ make builtins   # regenerate tests/builtins.txt
 
 ## When to regenerate
 
-- **`tests/dict/*.dict`** — when bumping `vendor/klipper` or changing `firmware/*.config`. Build on the Pi: copy each `firmware/*.config` to `~/klipper/.config`, `make`, copy `~/klipper/out/klipper.dict` back as `tests/dict/<name>.dict`. (Done once during initial setup; see commit `a4c46ae`.)
+- **`tests/dict/*.dict`** — when an MCU is reflashed, `firmware/*.config` changes, or a `vendor/klipper` bump changes MCU command/response formats in `src/` (a host-only bump needs no rebuild). Build on the Pi: copy each `firmware/*.config` to `~/klipper/.config`, `make`, copy `~/klipper/out/klipper.dict` back as `tests/dict/<name>.dict`. (Done once during initial setup; see commit `a4c46ae`.)
 - **`tests/builtins.txt`** — when bumping `vendor/klipper`. Run `make builtins`.
 
 ## Why these specific .dict files
