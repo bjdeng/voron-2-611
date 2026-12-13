@@ -4,6 +4,16 @@ Chronological record of physical changes to the printer: mods installed, parts s
 
 ---
 
+## 2026-12-12 — MMU board swapped: EASY-BRD → Fysetc ERB v2; gates renumbered
+
+- **Why:** recurring `TMC 'mmu_stepper mmu_selector' reports error: GSTAT: 00000001 reset=1` shutdowns on the EASY-BRD (socketed drivers, USB-powered logic) even after a driver module swap. The ERB v2 has soldered TMC2209s and its own 24 V → 5 V → 3.3 V supply.
+- **Firmware:** Klipper v0.14.0-7 for RP2040, USB, no bootloader (`config/firmware/erb-v2.config`). Flashed by BOOTSEL + copying `klipper.uf2` to the mass-storage drive. Serial `usb-Klipper_rp2040_E6647C74030E8138-if00`. Power: 24 V on the green X1 connector, JP2 open, no other jumpers.
+- **Wiring:** every 3-pin port is **S / − / +**. The first power-up looked dead (3.3 V at 0.02 V, no LED, no USB) because a sensor plug moved over from the EASY-BRD sat on `+`/`−` and shorted the 3.3 V rail; re-pinned (JST-XH) and it came up. Gate entry sensors moved from the SKR Z to ERB rows 1–6 (`^mmu:gpio12/18/2/3/4/5`); tension switch to the SENSOR port (`^mmu:gpio25`). Polarity unchanged (NC switches, `^`, no `!`).
+- **Motor direction:** HH's ERB_2 defaults invert both DIR pins; with them the selector homed away from the endstop. Both set un-inverted in `.mmu_config` (`mmu:gpio9`, `mmu:gpio15`).
+- **Gate order reversed** to match the physical gates (old 5 → new 0): every per-gate list in `mmu_vars.cfg` reversed, per-gate statistics renumbered, selected gate/tool 5 → 0. Selector offsets are now `[119.2, 95.0, 72.6, 47.8, 24.6, 2.2]` — don't use auto `MMU_CALIBRATE_SELECTOR` (assumes gate 0 nearest home).
+- **Side effect:** replace-mode install picked up v4.2's default `toolhead_move_error_tolerance` 80 (was a stale 60); not used when loads home to the toolhead sensor. `CONFIG_HAPPY_HARE_VERSION` corrected 4.1.0 → 4.2.0.
+- **Verified:** `MMU_HOME`; servo grip; `MMU_TEST_MOVE MOVE=50` → 50.4 mm on the encoder (after re-seating a loose encoder pin), filament moved forward; reverse −100 → 101.8 mm; all six gate sensors read correctly (gate 0 filament detected, others empty); tension switch reads clear at rest (hand-toggle not yet checked); selector sweep 0→5→0 centred on every gate (by eye). Not yet: a full load to the nozzle and a real print.
+
 ## 2026-10-18 — ERCF selector servo arm replaced; servo pulse range reset to HH default; angles re-calibrated
 
 - **Symptom:** gate loads failing with "Couldn't pick up filament at gate (encoder didn't report enough movement)"; looked like an encoder problem.

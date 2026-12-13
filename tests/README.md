@@ -43,7 +43,8 @@ tests/
 │   ├── mcu.dict           LPC1769 — both SKR 1.4 mainboards
 │   ├── ebb-usb.dict       RP2040 — EBB SB toolhead
 │   ├── eddy.dict          RP2040 — BTT Eddy probe
-│   └── easy-brd.dict      SAMD21 — ERCF EASY-BRD
+│   ├── erb-v2.dict        RP2040 — Fysetc ERB v2 MMU board (since 2026-12-12)
+│   └── easy-brd.dict      SAMD21 — old ERCF EASY-BRD (retired 2026-12-12, kept for rollback)
 ├── fixtures/              Minimal .cfg files for script unit tests
 └── test_macro_refcheck.py Tests scripts/macro_refcheck.py
 ```
