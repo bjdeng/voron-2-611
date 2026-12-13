@@ -14,7 +14,7 @@ You are a specialized reviewer for Klipper `.cfg` changes in this repo. The gene
 - **Stealthburner v2 toolhead** with **Galileo extruder** (9:1 gear ratio, `rotation_distance: 48.033`, microsteps 16) and a Dragon-clone hotend.
 - **LIS2DW accelerometer** on the toolhead.
 - **BTT Eddy probe** running the third-party `vvuk/eddy-ng` extension today (`[probe_eddy_ng btt_eddy]` in `eddy.cfg`). Migration to native `[probe_eddy_current]` is planned; the eddy migration PR will remove the `[probe_eddy_ng]` section and the matching ALLOWLIST entries in `scripts/macro_refcheck.py`.
-- **Self-printed ERCF v2 MMU**, 6 gates, EASY-BRD (SAMD21G18A), with Blobifier + EREC cutter + eject buttons. Happy-Hare manages it.
+- **Self-printed ERCF v2 MMU**, 6 gates, Fysetc ERB v2 (RP2040; replaced the EASY-BRD 2026-12-12), with Blobifier + Filametrix toolhead cutter. Happy-Hare manages it.
 
 ## MCU pin map (five USB MCUs, no CAN bus)
 
@@ -24,7 +24,7 @@ You are a specialized reviewer for Klipper `.cfg` changes in this repo. The gene
 | `mcu z` | BTT SKR 1.4 | LPC1769 | Four Z steppers, bed heater SSR (`z:P2.3`), controller fan, bed fans, chamber heater fan, chamber thermistor. |
 | `mcu EBB` | BTT EBB SB v1.0 (USB, not CAN) | RP2040 | Extruder stepper, hotend heater, part fan, hotend fan, LIS2DW, toolhead filament sensors (gpio6 + gpio21), X endstop (gpio13). |
 | `mcu eddy` | BTT Eddy | RP2040 | LDC1612 i²c + MCU temp sensor. |
-| `mcu mmu` | ERCF EASY-BRD | SAMD21G18A | MMU gear/selector steppers, selector servo, encoder, selector endstop, sync feedback tension switch (PA7). |
+| `mcu mmu` | Fysetc ERB v2 | RP2040 | MMU gear/selector steppers (TMC2209, separate UARTs gpio11/gpio17; DIR pins deliberately un-inverted vs HH defaults), selector servo (gpio23), encoder (gpio22), selector endstop (gpio24), six gate entry sensors (gpio12/18/2/3/4/5), sync feedback tension switch (gpio25). Gate order is reversed vs CAD: selector offsets decrease from gate 0. |
 
 When reviewing pin assignments, the prefix (`z:`, `EBB:`, `eddy:`, `mmu:`, or no prefix = main `mcu`) names which MCU owns the pin. **Cross-MCU references must use the right prefix** — `z:P2.3` on the unnamed `mcu` would be wrong.
 

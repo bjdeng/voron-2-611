@@ -49,7 +49,7 @@ The printer uses **5 USB-attached MCUs** (no CAN bus, despite the toolhead board
 - `config/firmware/erb-v2.config` — Fysetc ERB v2 (RP2040 with USB, no bootloader; flash by BOOTSEL → copy `klipper.uf2` to the mass-storage drive). Pi copy: `~/klipper-kconfigs/erb-v2.config`; build with `make KCONFIG_CONFIG=~/klipper-kconfigs/erb-v2.config OUT=~/erb-out/` so the shared `~/klipper/.config` isn't touched
 - `config/firmware/easy-brd.config` — old ERCF EASY-BRD (SAMD21G18A), retired 2026-12-12; kept in case it's refitted
 
-When recompiling a board's firmware, drop the matching file into `~/klipper/.config` before `make`.
+When recompiling a board's firmware, build with `make KCONFIG_CONFIG=~/klipper-kconfigs/<board>.config OUT=~/<board>-out/` (as for the ERB), or copy the matching file into `~/klipper/.config` before `make`.
 
 ---
 
@@ -246,7 +246,7 @@ These have already tripped someone up — flag them when relevant.
 
 - **Happy Hare v4 layout (since 2026-10-17).** `config/mmu/macros/*` and `config/mmu/optional/*` are symlinks on the Pi into `~/Happy-Hare/config/`; `config/mmu/base/*` are installer-generated real files. In this repo all are plain files (dereferenced by `tar -h` on pull); `deploy_to_pi.sh` auto-discovers and skips Pi symlinks. See [`config/mmu/`](#configmmu--happy-hare-mmu).
 - **Happy Hare's Moonraker `update_manager` tracks `main`, which became v4 upstream.** The 2026-10-17 "Update all" pulled v3.4.2 → v4.1.0 without warning and Klipper failed to load (`cannot import name 'mmu_unit'`) until v4's installer was run. Future HH updates: run `~/Happy-Hare/install.sh` (non-interactive form in the MMU section) after any pull that changes `extras/`.
-- **HH ≤ v4.2.0-6 startup race (upstream bug, fixed in v4.2.0-7):** `sync_tension_callback` in `extras/mmu/unit/mmu_buffer.py` dereferenced `self.mmu`, which is only set in `handle_connect`. If the PA7 tension switch reported before every MCU had connected (e.g. a toolhead USB drop stalled the eddy/EBB handshake) Klipper died with `AttributeError: 'MmuBuffer' object has no attribute 'mmu'` → "Unhandled exception during run". Upstream `8e76badb` (#1535, v4.2.0-7 — after the v4.2.0 tag, so a plain v4.2.0 install still has the bug; the Pi's v4.2.0-13 includes the fix) makes both sync-feedback callbacks return early while `self.mmu is None` (`vendor/happy-hare/extras/mmu/unit/mmu_buffer.py:136`, `:156`). If that traceback ever reappears, check the Pi's HH version first; a plain `FIRMWARE_RESTART` with a healthy USB link cleared it on the unfixed versions.
+- **HH ≤ v4.2.0-6 startup race (upstream bug, fixed in v4.2.0-7):** `sync_tension_callback` in `extras/mmu/unit/mmu_buffer.py` dereferenced `self.mmu`, which is only set in `handle_connect`. If the tension switch (PA7 on the old EASY-BRD) reported before every MCU had connected (e.g. a toolhead USB drop stalled the eddy/EBB handshake) Klipper died with `AttributeError: 'MmuBuffer' object has no attribute 'mmu'` → "Unhandled exception during run". Upstream `8e76badb` (#1535, v4.2.0-7 — after the v4.2.0 tag, so a plain v4.2.0 install still has the bug; the Pi's v4.2.0-13 includes the fix) makes both sync-feedback callbacks return early while `self.mmu is None` (`vendor/happy-hare/extras/mmu/unit/mmu_buffer.py:136`, `:156`). If that traceback ever reappears, check the Pi's HH version first; a plain `FIRMWARE_RESTART` with a healthy USB link cleared it on the unfixed versions.
 - **`config/mainsail.cfg` is a symlink** to `~/mainsail-config/mainsail.cfg`. Same caveat. (The upstream repo ships both `client.cfg` and `mainsail.cfg` as identical copies; the symlink target is the latter — verify with `ls -l` on the Pi.)
 - **`config/timelapse.cfg` is a symlink** to `~/moonraker-timelapse/klipper_macro/timelapse.cfg`. Same caveat. Component installed 2026-05-18 (closes [#26](https://github.com/bjdeng/voron-2-611/issues/26)); usage is opt-in per print.
 - **Toolhead cutter is Filametrix**, not EREC; eject buttons are not installed. (v3's unused `mmu/addons/mmu_erec_cutter*` / `mmu_eject_buttons*` files went away with the v4 migration.)
@@ -271,7 +271,7 @@ These have already tripped someone up — flag them when relevant.
 - **MMU board is a Fysetc ERB v2 (since 2026-12-12), gates renumbered.** Three things that bit on install:
   (1) **Every 3-pin port is S / − / +**, not the EASY-BRD order. An NC gate switch on `+`/`−` shorts the 3.3 V rail (U6 LDO folds back to ~0 V, board looks dead: no LED, no USB). Switches go on S and − only.
   (2) **Both motor DIR pins are un-inverted vs HH's ERB_2 defaults** (`CONFIG_PIN_GEAR_DIR="mmu:gpio9"`, `CONFIG_PIN_SELECTOR_DIR="mmu:gpio15"`; defaults are `!`). With the defaults the selector homed away from its endstop. Gear direction verified with `MMU_TEST_MOVE` + encoder.
-  (3) **Gate order was reversed** to match the physical gates (old gate 5 → new gate 0). Every per-gate list in `mmu_vars.cfg` was reversed by hand, so `mmu_mmu_selector_offsets` now *decreases* from gate 0 (`[119.2, …, 2.2]`) — gate 0 is the gate farthest from selector home. **Don't run auto `MMU_CALIBRATE_SELECTOR` (no `GATE=`)**: it assumes gate 0 nearest home and would rewrite the offsets in the old order. Per-gate `MMU_CALIBRATE_SELECTOR GATE=n` is fine. HH can't display gates 1–6; it is always 0-based.
+  (3) **Gate order was reversed** to match the physical gates (old gate 5 → new gate 0). Every per-gate list in `mmu_vars.cfg` was reversed by hand, so `mmu_mmu_selector_offsets` now *decreases* from gate 0 (`[119.2, …, 2.2]`) — gate 0 is the gate farthest from selector home. **Don't run auto `MMU_CALIBRATE_SELECTOR` (no `GATE=`)**: it assumes gate 0 nearest home and would rewrite the offsets in the old order. Per-gate calibration only partly works: HH caps the measured travel at `cad_gate0_pos + n×cad_gate_width + cad_selector_tolerance` (`_get_max_selector_movement`, `vendor/happy-hare/extras/mmu/unit/selectors/mmu_linear_selector.py`), which assumes gate 0 nearest home, so `GATE=0..2` measure past the cap and print "Save disabled". `GATE=3..5` save normally, and `GATE=5 EXTRAPOLATE=1` re-spaces all six offsets correctly in the reversed order. Otherwise edit `mmu_mmu_selector_offsets` by hand with Klipper stopped. HH can't display gates 1–6; it is always 0-based.
   Gate entry sensors moved from the SKR Z (`z:P0.23` etc., now free) to the ERB's own inputs (HH defaults, `^mmu:gpio12/18/2/3/4/5`, NC polarity unchanged).
 - **`BLOBIFIER` requires `QUAD_GANTRY_LEVEL` first.** The macro parks at the purge tower at specific bed coords and won't proceed if the gantry isn't trammed — fails with a quiet `Purging...` log line but no actual extrusion. Also: a manual `G1 E30` after `MMU_LOAD` won't push filament out the nozzle — `toolhead_sensor_to_nozzle` is ~85 mm on this build, so the load ends with filament at the sensor but ~85 mm short of the nozzle. Use `BLOBIFIER PURGE_LENGTH=200` (or higher) to actually purge through the melt zone.
 
@@ -367,7 +367,7 @@ Reference docs are pinned to versions matching the Pi. Always grep these first b
 
 | Path | Upstream | Pin | Why |
 |---|---|---|---|
-| `vendor/klipper` | Klipper3d/klipper | `9cb99754` (v0.13.0-800) | Source + `docs/`. Sparse-checked to `docs/ klippy/ src/ test/ .github/ scripts/`. Host only — MCU firmware on the Pi is older (SKRs + EASY-BRD -375, EBB -688, eddy -649) and still protocol-compatible. |
+| `vendor/klipper` | Klipper3d/klipper | `9cb99754` (v0.13.0-800) | Source + `docs/`. Sparse-checked to `docs/ klippy/ src/ test/ .github/ scripts/`. Host only — MCU firmware on the Pi is older (SKRs -375, EBB -688, eddy -649) and still protocol-compatible; the ERB v2 runs v0.14.0-7, built 2026-12-12 from the Pi's `~/klipper`, which is itself at v0.14.0-7, ahead of this pin. |
 | `vendor/happy-hare` | moggieuk/Happy-Hare | `91a31dc4` (v4.2.0-13) | MMU control, v4 Kconfig installer (`installer/`), `config/` templates. v3 is on upstream's `v3` branch. |
 | `vendor/eddy-ng` | vvuk/eddy-ng | `c7ca62e` (v0.1-73) | Third-party probe extension; **migration to native shipped PR #17, 2026-05-15**. Retained for reference + rollback ability. Eventual cleanup pending. |
 | `vendor/voron-2` | VoronDesign/Voron-2 | `Voron2.4` branch tip | V2.4 manual/BOM (sparse: `Manual/ firmware/ slicer_profiles/`) |
@@ -378,7 +378,7 @@ Reference docs are pinned to versions matching the Pi. Always grep these first b
 
 Bump deliberately with `git submodule update --remote vendor/<name>` — pin updates are PRs, not auto-pulled in CI.
 
-Non-vendored hardware references (ERCF v2, Galileo G2E, EASY-BRD, Stealthburner v2 — too CAD-heavy to vendor): see [`docs/hardware.md`](docs/hardware.md#hardware-references-not-vendored).
+Non-vendored hardware references (ERCF v2, Galileo G2E, Fysetc ERB v2, the retired EASY-BRD, Stealthburner v2 — too CAD-heavy to vendor): see [`docs/hardware.md`](docs/hardware.md#hardware-references-not-vendored).
 
 ---
 
