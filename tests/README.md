@@ -64,7 +64,7 @@ make builtins   # regenerate tests/builtins.txt
 
 ## When to regenerate
 
-- **`tests/dict/*.dict`** — when bumping `vendor/klipper` or changing `firmware/*.config`. Build on the Pi: copy each `firmware/*.config` to `~/klipper/.config`, `make`, copy `~/klipper/out/klipper.dict` back as `tests/dict/<name>.dict`. (Done once during initial setup; see commit `a4c46ae`.)
+- **`tests/dict/*.dict`** — when an MCU is reflashed or a `config/firmware/*.config` changes. A dict should stand in for the firmware on the board, so a host-only `vendor/klipper` bump does **not** call for new dicts: rebuilding from a newer host would let CI accept commands the real firmware lacks. The v0.14.0-7 bump kept them, since its 37 commits change no MCU command or response. The match is loose for the older boards: `mcu`, `ebb-usb` and `eddy` (and the retired `easy-brd`) are v0.13.0-649 builds, while the SKRs run -375 and the EBB -688 (only eddy matches). `erb-v2.dict` is a v0.14.0-7 build and matches the ERB v2. The MMU dict is mapped but unused, because CI strips the MMU includes (see `voron-2-611.test`). Build on the Pi: copy each `firmware/*.config` to `~/klipper/.config`, `make`, copy `~/klipper/out/klipper.dict` back as `tests/dict/<name>.dict`. (Done once during initial setup; see commit `a4c46ae`.)
 - **`tests/builtins.txt`** — when bumping `vendor/klipper`. Run `make builtins`.
 
 ## Why these specific .dict files
