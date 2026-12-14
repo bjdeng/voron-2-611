@@ -5,7 +5,7 @@ Klipper configuration for **Voron 2.4 r2 (community serial 2.611)** — a self-s
 - 2× BTT SKR 1.4 mainboards (LPC1769)
 - BTT EBB SB v1.0 toolhead (RP2040, USB)
 - BTT Eddy probe (RP2040)
-- ERCF v2 + EASY-BRD (SAMD21)
+- ERCF v2 + Fysetc ERB v2 (RP2040; EASY-BRD retired 2026-12-12)
 - Stealthburner v2 + Galileo extruder
 - Happy Hare MMU + Blobifier + EREC cutter
 
