@@ -12,7 +12,7 @@ Previous install (MainsailOS 1.0.0 / bullseye, kernel 6.1) is preserved as a ful
 
 | Path | Version | Notes |
 |---|---|---|
-| `~/klipper` | `v0.13.0-828-ga86759335` (master; commit-identical to v0.14.0 host-side — the tag adds only a docs commit and an MCU-only `i2c_software.c` include removal. Klippy may report `-dirty`; it captures `git describe --dirty` at startup, and the tracked tree was clean on 2026-11-30) | Untracked files in `klippy/extras/` are add-on links (autotune, HH `mmu*`, shaketune, `gcode_shell_command.py`) — Moonraker shows them as an anomaly; expected. MCU firmware is older (SKRs + EASY-BRD -375, EBB -688, eddy -649) and still accepted. |
+| `~/klipper` | `v0.14.0-7-ge6c3e65fd` (master, updated 2026-11-27; matches the `vendor/klipper` pin. Klippy may report `-dirty`: it captures `git describe --dirty` at startup) | Untracked files in `klippy/extras/` are add-on links (autotune, HH `mmu*`, shaketune, `gcode_shell_command.py`) — Moonraker shows them as an anomaly; expected. MCU firmware is older (SKRs -375, EBB -688, eddy -649) and still accepted; the ERB v2 MMU board runs v0.14.0-7 (2026-12-12). |
 | `~/moonraker` | `v0.11.0-3` (master) | Untracked `components/mmu_server.py` (HH) + `timelapse.py` — expected. |
 | `~/Happy-Hare` | `v4.2.0-13` (main) | Kconfig installer. Generates `config/mmu/base/*` from `config/mmu/.mmu_config`; `mmu/macros/*` + `mmu/optional/*` are symlinks into it. |
 | `~/klipper_tmc_autotune` | `v0.2.0-385` | `./install.sh` (non-interactive) links into `klippy/extras/`. |
@@ -22,7 +22,7 @@ Previous install (MainsailOS 1.0.0 / bullseye, kernel 6.1) is preserved as a ful
 | `~/crowsnest` | `v5.0.12` (**v5** branch) | Shipped with the image. `camera-streamer` mode, Mainsail uses its MJPEG stream (WebRTC not working yet) — see CLAUDE.md webcam quirk. |
 | `~/sonar` | `v0.2.0-2` | Shipped with the image. **Disabled** via `config/sonar.conf` (`enable: false`) — it restart-looped NetworkManager (see CLAUDE.md). |
 | `~/mainsail`, `~/mainsail-config` | Mainsail `v2.19.0`; config `v1.2.1-1` | `config/mainsail.cfg` is a symlink into mainsail-config. |
-| `~/kiauh`, `~/katapult` | `v6.3.2`; `v0.0.1-115` | Tools only (install/flash). BOSSA not reinstalled — fetch again if the EASY-BRD needs reflashing. |
+| `~/kiauh`, `~/katapult` | `v6.3.2`; `v0.0.1-115` | Tools only (install/flash). BOSSA not reinstalled — only needed to reflash the retired EASY-BRD (rollback). The ERB v2 flashes by UF2 copy. |
 | `~/klippy-env`, `~/moonraker-env`, `~/crowsnest-env` | venvs | Python 3.13. |
 
 **Dropped in the reflash:** `~/eddy-ng` (migrated off in PR #17), `~/usb-rca-monitor` (diagnosed the 2026-10 toolhead USB drops; files kept in the Mac backup — reinstall if the drops return), `~/BOSSA`.
@@ -31,7 +31,7 @@ Previous install (MainsailOS 1.0.0 / bullseye, kernel 6.1) is preserved as a ful
 
 Running: `klipper`, `moonraker`, `nginx`, `crowsnest`, `sonar`, `klipper-mcu-watchdog`, plus the OS-level usuals. `ModemManager` is not installed on this image (keep it that way — see CLAUDE.md).
 
-**`klipper-mcu-watchdog.service`** (install: copy `scripts/{install-mcu-watchdog.sh,klipper-mcu-watchdog.sh,klipper-mcu-watchdog.service}` to the Pi under a `scripts/` dir and `sudo bash scripts/install-mcu-watchdog.sh`): auto-recovers the SKR Z + EASY-BRD USB re-enumeration race after `FIRMWARE_RESTART`. Root cause + design: [GH issue #37](https://github.com/bjdeng/voron-2-611/issues/37). Logs: `journalctl -u klipper-mcu-watchdog`.
+**`klipper-mcu-watchdog.service`** (install: copy `scripts/{install-mcu-watchdog.sh,klipper-mcu-watchdog.sh,klipper-mcu-watchdog.service}` to the Pi under a `scripts/` dir and `sudo bash scripts/install-mcu-watchdog.sh`): auto-recovers the SKR Z + EASY-BRD USB re-enumeration race (the EASY-BRD is now replaced by the ERB v2 on the same hub; whether the ERB needs it is unverified) after `FIRMWARE_RESTART`. Root cause + design: [GH issue #37](https://github.com/bjdeng/voron-2-611/issues/37). Logs: `journalctl -u klipper-mcu-watchdog`.
 
 ## OS tweaks applied after flashing (not part of `config/`)
 

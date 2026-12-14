@@ -86,7 +86,7 @@ def _build_test_file(staging: Path, printer_cfg: Path) -> Path:
     # the staged printer.cfg; dictionaries live in tests/dict.
     lines = [
         f"CONFIG {printer_cfg.name}",
-        "DICTIONARY mcu.dict z=mcu.dict EBB=ebb-usb.dict eddy=eddy.dict mmu=easy-brd.dict",
+        "DICTIONARY mcu.dict z=mcu.dict EBB=ebb-usb.dict eddy=eddy.dict mmu=erb-v2.dict",
         *GCODE_SEQUENCE,
     ]
     out = staging / "_layer7.test"
