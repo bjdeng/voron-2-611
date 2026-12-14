@@ -45,7 +45,7 @@ For a one-screen orientation, see [CLAUDE.md → Build at a glance](../CLAUDE.md
 
 ## MMU (Multi-Material Unit)
 
-- **Self-printed ERCF v2** (Enraged Rabbit Carrot Feeder, community edition v2.0). 6 gates, BTT EASY-BRD MCU. LinearSelector + selector servo + Binky-style encoder.
+- **Self-printed ERCF v2** (Enraged Rabbit Carrot Feeder, community edition v2.0). 6 gates, Fysetc Burrows ERB v2 MCU (RP2040; replaced the BTT/Tircown EASY-BRD 2026-12-12 after recurring selector TMC `GSTAT reset` shutdowns). LinearSelector + selector servo + Binky-style encoder.
 - **No buffer** — spools sit on **Filamentalist rewinders**. Plan: retrofit to Bondtech INDX when available. Design all MMU/spool work to be INDX-survivable.
 - **Filametrix** is the toolhead filament cutter ([Carrot-collective/Filametrix](https://github.com/Carrot-collective/Filametrix)) — invoked via `_MMU_CUT_TIP` during HH toolchange. Macro: [`config/mmu/base/mmu_cut_tip.cfg`](../config/mmu/base/mmu_cut_tip.cfg). Cutter pin in [`config/mmu/base/mmu_macro_vars.cfg`](../config/mmu/base/mmu_macro_vars.cfg) `_MMU_CUT_TIP_VARS`.
 - **Blobifier** (purge tower) — [`config/mmu/addons/blobifier.cfg`](../config/mmu/addons/blobifier.cfg). Requires QGL first (see Known quirks).
@@ -82,5 +82,6 @@ Heavy hardware projects with large CAD/STL repos (not worth submodule-pinning). 
 
 - **ERCF v2 MMU** — [Carrot-collective/ERCF_v2](https://github.com/Carrot-collective/ERCF_v2) (1.3 GB CAD-heavy)
 - **Galileo 2 extruder** — [JaredC01/Galileo2](https://github.com/JaredC01/Galileo2). Original (7.5:1) at [JaredC01/Galileo](https://github.com/JaredC01/Galileo) — *not* on this build.
-- **EASY-BRD MMU MCU** — [Tircown/ERCF-easy-brd](https://github.com/Tircown/ERCF-easy-brd)
+- **ERB v2 MMU MCU** — [FYSETC/FYSETC-ERB](https://github.com/FYSETC/FYSETC-ERB) (`V2.0/`: schematic, pinout, BOM)
+- **EASY-BRD MMU MCU** — [Tircown/ERCF-easy-brd](https://github.com/Tircown/ERCF-easy-brd) (retired 2026-12-12)
 - **Stealthburner v2 toolhead** — [VoronDesign/Voron-Stealthburner](https://github.com/VoronDesign/Voron-Stealthburner) (separate from main Voron-2 repo)
