@@ -12,7 +12,7 @@ Previous install (MainsailOS 1.0.0 / bullseye, kernel 6.1) is preserved as a ful
 
 | Path | Version | Notes |
 |---|---|---|
-| `~/klipper` | `v0.14.0-7-ge6c3e65fd` (master, updated 2026-11-27; matches the `vendor/klipper` pin. Klippy may report `-dirty`: it captures `git describe --dirty` at startup) | Untracked files in `klippy/extras/` are add-on links (autotune, HH `mmu*`, shaketune, `gcode_shell_command.py`) — Moonraker shows them as an anomaly; expected. MCU firmware is older (SKRs -375, EBB -688, eddy -649) and still accepted; the ERB v2 MMU board runs v0.14.0-7 (2026-12-12). |
+| `~/klipper` | `v0.14.0-7-ge6c3e65fd` (master; pulled 2026-11-30) | Untracked files in `klippy/extras/` are add-on links (autotune, HH `mmu*`, shaketune, `gcode_shell_command.py`) — Moonraker shows them as an anomaly; expected. MCU firmware is older (SKRs v0.13.0-375, EBB -688, eddy -649) and still accepted; the ERB v2 MMU board runs v0.14.0-7 (flashed 2026-12-12). |
 | `~/moonraker` | `v0.11.0-3` (master) | Untracked `components/mmu_server.py` (HH) + `timelapse.py` — expected. |
 | `~/Happy-Hare` | `v4.2.0-13` (main) | Kconfig installer. Generates `config/mmu/base/*` from `config/mmu/.mmu_config`; `mmu/macros/*` + `mmu/optional/*` are symlinks into it. |
 | `~/klipper_tmc_autotune` | `v0.2.0-385` | `./install.sh` (non-interactive) links into `klippy/extras/`. |
