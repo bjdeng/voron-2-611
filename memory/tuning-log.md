@@ -4,6 +4,31 @@ Running record of calibration runs (input shaper, PID, pressure advance, flow, E
 
 ---
 
+## 2026-12-15 — MMU stallguard, StealthChop and bowden length (ERB v2)
+
+**Selector stallguard: SGTHRS 75 → 82** (80 mm/s, 0.6 A). Higher is more sensitive.
+
+| SGTHRS | False stalls in free moves | Far end stop |
+|---|---|---|
+| 100 | 17 of 60 | not tested |
+| 95 | 1 of 60 | not tested |
+| 90 | 0 of 60 | caught at once |
+| 85 | 0 of 60 | not tested |
+| 80 | not tested | caught at once |
+| 70 | not tested | 1.5 mm or more late |
+| 50–60 | not tested | 5 mm or more late |
+| 40 | not tested | missed |
+
+60 `MMU_SELECT` moves at 82 were clean. Filament through gate 5 was detected each time, after about 4.5 mm of slack. That is past HH's 4 mm limit for automatic recovery, so each one raised an error instead of unloading by itself. Not tested hot.
+
+**Gear stallguard: rejected.** Needed a local patch to Happy Hare to run at all. Free runs (40 mm × 3) were clean at SGTHRS 60 and 45 at 6 mm/s, and at 80 and 60 at 11 mm/s. Against the cold extruder gears at 11 mm/s, SGTHRS 80 missed the stop: motor 34.8 mm, encoder 17.5 mm. Stayed on the entry sensor. 30% gear current was not tried.
+
+**StealthChop on gear and selector at all speeds.** Feeds of 150 mm starting past the encoder measured 149.4–150.3 mm in both modes, 25–100 mm/s. Gate 5 reached the entry sensor at 100 mm/s twice (4 × 235 mm, then 940 mm in one move) with no stall. Over the full-length 80 mm/s retracts the encoder read about 2% short; there is no full-length SpreadCycle comparison.
+
+**Bowden: 1066.2 → 1060.8 mm, all gates,** after the MMU rewiring shortened it. `MMU_CALIBRATE_BOWDEN` on gate 5: 1060.9, 1060.3, 1060.8. It also set the stored encoder clog length from 8.4 to 21.2, unused while `flowguard_encoder_mode: 0`.
+
+---
+
 ## 2026-06-03 — extruder heater swap + PID recal (#125)
 
 Original **24 V 40 W** extruder cartridge failed **open-circuit** ~36 min into an ASA print (`1_hepa_ASA_2h58m.gcode`). Diagnosed from klippy.log: PWM pegged at 100% with a smooth, monotonic ~0.8 °C/s thermal decay (237 → 220 °C) while melt load was trivial (volumetric flow ~1.5 mm³/s median, ~13 max; part fan off) → `verify_heater` "not heating at expected rate" shutdown. Healthy baseline earlier in the same print held 240 °C at ~40% PWM, confirming the cartridge degraded mid-print rather than the printer being driven too fast. Confirmed dead by reheat test (zero thermal response). Not a comms/USB or thermistor fault — EBB comms clean, thermistor readings sane.

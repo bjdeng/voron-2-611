@@ -4,6 +4,12 @@ Why things are the way they are. Use this to capture context that won't be obvio
 
 ---
 
+## 2026-12-15 — MMU gear in StealthChop; gear stallguard not used
+
+**StealthChop on the gear, Ben's call.** Supersedes the 2026-05-28 decision to leave the gear in SpreadCycle because StealthChop loses torque at load speeds. Gate 5 loaded the full bowden at 100 mm/s without stalling, but the other gates and a real print are untested. If the gear stalls on loads, set its `stealthchop_threshold` back to 0 first.
+
+**Gear touch homing rejected, entry sensor kept.** Gear stallguard missed a real stop at the extruder gears, and stock HH can't use that endstop without a patch. The entry sensor repeats within 0.6 mm. Numbers: `memory/tuning-log.md`, same date.
+
 ## 2026-10-17 — Happy Hare v3 → v4: carry hardware facts only, take v4 defaults for everything else
 
 Moonraker's "Update all" pulled HH `main`, which upstream had moved to v4 (a Kconfig-installer rework; v3 configs can't load). Ben chose to migrate rather than roll back to the `v3` branch.
