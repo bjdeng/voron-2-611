@@ -10,7 +10,9 @@ Symptoms encountered, root cause when found, and the fix that worked. Newest at 
 - **Symptom:** PLA blob from the initial purge mashed into the tip. Two prints stopped on layer 1.
 - **Likely cause:** since #153 (2026-11-20), `PRINT_START` skipped the post-QGL tap, so the initial purge and brush wipe ran on eddy-only Z. The tap after the purge found contact at z=-0.931 and -0.940, so the nozzle was about 1.1 mm above the tray instead of 0.2 (`purge_start`).
 - **Fix:** the post-QGL `G28 Z` taps again. `PRINT_START_TAP` is unchanged.
-- **Doubt:** the offset was already -0.77 to -0.80 on 2026-12-07 in ABS prints that finished, so PLA may be what exposed it. If blobs still stick, check `variable_tray_top` (2.4) next.
+- **Underlying problem, OPEN:** the eddy error grew from -0.10 (2026-11-20) to -0.77/-0.80 (12-07) to -0.93/-0.94 (12-15) with an unchanged probe calibration. Coil temperature was 42-66 °C across the December taps with little effect. The coil now sits lower relative to the nozzle than when it was calibrated, so check the probe mount and the hotend/nozzle seating before recalibrating. The tap hides this, it doesn't fix it.
+- **Known gap:** if QGL was already applied by hand and Z was never tapped, `PRINT_START` skips this block and the purge still runs on eddy-only Z.
+- **Doubt:** ABS prints finished on 2026-12-07 with -0.8, so PLA may be what exposed it. If blobs still stick, check `variable_tray_top` (2.4) next.
 - **Confirm by:** a three-sample tap appears before the purge, and the blob drops. `PRINT_START_TAP` will still report about -0.9, because its `G28 Z` re-homes on the eddy before tapping.
 
 ### Toolhead USB hub drops → "Lost communication with MCU 'EBB'/'eddy'" (recurring since 2026-08-17) — MAJOR CONTRIBUTOR FOUND, not fully resolved
