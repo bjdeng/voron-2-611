@@ -19,7 +19,7 @@ Running record of calibration runs (input shaper, PID, pressure advance, flow, E
 | 50–60 | not tested | 5 mm or more late |
 | 40 | not tested | missed |
 
-60 `MMU_SELECT` moves at 82 were clean. Filament through gate 5 was detected each time, after about 4.5 mm of slack. Not tested hot.
+60 `MMU_SELECT` moves at 82 were clean. Filament through gate 5 was detected each time, after about 4.5 mm of slack. That is past HH's 4 mm limit for automatic recovery, so each one raised an error instead of unloading by itself. Not tested hot.
 
 **Gear stallguard: rejected.** Needed a local patch to Happy Hare to run at all. Free runs (40 mm × 3) were clean at SGTHRS 60 and 45 at 6 mm/s, and at 80 and 60 at 11 mm/s. Against the cold extruder gears at 11 mm/s, SGTHRS 80 missed the stop: motor 34.8 mm, encoder 17.5 mm. Stayed on the entry sensor. 30% gear current was not tried.
 
