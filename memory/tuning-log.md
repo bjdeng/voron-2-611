@@ -29,6 +29,7 @@ Bare purges with no print, nozzle at 205 °C, bed cold, Z tapped first. Ben judg
 
 - **`z_raise` depends on `purge_length_maximum`:** lift = (extruded / max)^exp × `z_raise`. 7.8 at 75 gives the same motion as 14 at 150. Change them together.
 - Several settings changed at once in most runs, so the table doesn't show what each one does alone.
+- **Blobs of 38–62 mm are not tested.** The macro adds the 3 mm toolchange retract, then divides evenly into blobs of at most 75 mm. `purge_length_minimum` limits the total, not each blob, so a 73 mm color change makes 2 × 38 and a 150 mm one makes 3 × 51. The "150, two blobs" row was requested as 147.
 - Not tested: a real print start, a color change, any other filament, or a warm bed.
 
 ---

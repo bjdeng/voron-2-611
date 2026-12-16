@@ -12,7 +12,7 @@ Symptoms encountered, root cause when found, and the fix that worked. Newest at 
 - **Fix:** the post-QGL `G28 Z` taps again. `PRINT_START_TAP` is unchanged.
 - **Underlying problem, OPEN:** the eddy error grew from -0.10 (2026-11-20) to -0.77/-0.80 (12-07) to -0.93/-0.94 (12-15) with an unchanged probe calibration. Coil temperature was 42-66 °C across the December taps with little effect. The coil now sits lower relative to the nozzle than when it was calibrated, so check the probe mount and the hotend/nozzle seating before recalibrating. The tap hides this, it doesn't fix it.
 - **Known gap:** if QGL was already applied by hand and Z was never tapped, `PRINT_START` skips this block and the purge still runs on eddy-only Z.
-- **Doubt:** ABS prints finished on 2026-12-07 with -0.8, so PLA may be what exposed it. They did still stick with the tap restored.
+- **Doubt:** ABS prints finished on 2026-12-07 with -0.8, so PLA may be what exposed it. PLA blobs did still stick with the tap restored.
 - **Second cause, same day:** `tray_top` was 2.4 but the tray measured about 2.65, and the stock blob settings didn't release cleanly even after correcting it. Retuned, see `tuning-log.md` 2026-12-15.
 - **Plate:** the same print failed on an old smooth plate and had a good first layer on the textured PEI. Final tap: -0.93 smooth, -0.80 textured, so the plate explains only about 0.13 mm of the eddy error.
 - **First tap can cancel a print:** at 17:03 its first sample was rejected (depress 0.021 mm, minimum 0.030). Cause not confirmed.
