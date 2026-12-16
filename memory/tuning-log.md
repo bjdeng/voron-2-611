@@ -4,6 +4,35 @@ Running record of calibration runs (input shaper, PID, pressure advance, flow, E
 
 ---
 
+## 2026-12-15: Blobifier, blobs sticking to the nozzle (PLA, gate 4)
+
+Bare purges with no print, nozzle at 205 °C, bed cold, Z tapped first. Ben judged each release by eye. `purge_spd` 400, `z_raise_exp` 0.85 and fan 0.3 unless noted.
+
+**`tray_top`:** paper was loose at Z 2.8 and dragged at 2.7, so the tray is at about 2.65. It was set to 2.4, which put the nozzle on the tray at purge start and about 0.25 mm below it at the knock-off.
+
+| Purge | `tray_top` | `purge_start` | `z_raise` (max 150) | Hop | Wait | Stroke | Result |
+|---|---|---|---|---|---|---|---|
+| 33 | 2.65 | 0.2 | 12 | 6 | 1 s | 200 ms | flipped onto the side of the nozzle |
+| 63 | 2.65 | 0.3 | 9 | 12 | 3 s | 200 ms | same, less stuck |
+| 63 | 2.65 | 0.3 | 15 | 12 | 3 s | 200 ms | held on until the brush |
+| 63 | 2.60 | 0.35 | 15 | 12 | 3 s | 500 ms | 4 runs: 2 off at the tray (1 stringy), 2 at the brush |
+| 63 | 2.60 | 0.35 | 13 | 6 | 3 s | 500 ms | `purge_spd` 300: flipped onto the side |
+| 63 | 2.60 | 0.35 | 12 | 12 | 3 s | 500 ms | `purge_spd` 300, `z_raise_exp` 0.6: flipped onto the side |
+| 103 | 2.60 | 0.35 | 12 | 3 | 1 s | 500 ms | `purge_spd` 300, `z_raise_exp` 0.9, fan 1: not off at the tray |
+| 63 | 2.55 | 0.4 | 15 | 12 | 3 s | 500 ms | 4 of 4 released, 1 slid off the tray early |
+| 63 | 2.55 | 0.4 | 14 | 12 | 1 s | 500 ms | 2 of 3 watched, 1 at the brush |
+| 63 | 2.55 | 0.4 | 14 | 12 | 3 s | 500 ms | **3 of 3** |
+| 150, one blob | 2.55 | 0.4 | 14 | 12 | 3 s | 500 ms | fell off the tray before it finished |
+| 150, two blobs | 2.55 | 0.4 | 7.77 (max 75) | 12 | 3 s | 500 ms | **both released** |
+
+**Saved:** `tray_top` 2.55, `dwell_time` 500, `purge_length_minimum` 60, `purge_length_maximum` 75, `purge_start` 0.4, `z_raise` 7.8, `eject_hop` 12, `pressure_release_time` 3000.
+
+- **`z_raise` depends on `purge_length_maximum`:** lift = (extruded / max)^exp × `z_raise`. 7.8 at 75 gives the same motion as 14 at 150. Change them together.
+- Several settings changed at once in most runs, so the table doesn't show what each one does alone.
+- Not tested: a real print start, a color change, any other filament, or a warm bed.
+
+---
+
 ## 2026-12-15 — MMU stallguard, StealthChop and bowden length (ERB v2)
 
 **Selector stallguard: SGTHRS 75 → 82** (80 mm/s, 0.6 A). Higher is more sensitive.
