@@ -50,7 +50,7 @@ For a one-screen orientation, see [CLAUDE.md → Build at a glance](../CLAUDE.md
 - **Filametrix** is the toolhead filament cutter ([Carrot-collective/Filametrix](https://github.com/Carrot-collective/Filametrix)) — invoked via `_MMU_CUT_TIP` during HH toolchange. Macro: [`config/mmu/base/mmu_cut_tip.cfg`](../config/mmu/base/mmu_cut_tip.cfg). Cutter pin in [`config/mmu/base/mmu_macro_vars.cfg`](../config/mmu/base/mmu_macro_vars.cfg) `_MMU_CUT_TIP_VARS`.
 - **Blobifier** (purge tower) — [`config/mmu/addons/blobifier.cfg`](../config/mmu/addons/blobifier.cfg). Requires QGL first (see Known quirks).
 - **Files present but NOT active**: `config/mmu/addons/mmu_erec_cutter*.cfg` and `mmu_eject_buttons*.cfg` — leftover from HH install, not `[include]`d. **EREC is NOT used (Filametrix is); eject buttons are NOT installed.** Don't move them to `archive/` — HH install would recreate them.
-- **Sync feedback**: tension switch wired (compression switch not connected). Pin in MMU MCU config.
+- **Sync feedback**: tension switch wired (compression switch not connected). 7 mm full travel, switch at the 3.5 mm midpoint (measured 2026-12-22). Pin in MMU MCU config.
 - **Calibration values** (toolhead distances, blade position, residual filament) — see [`docs/mmu-toolhead-calibration.md`](mmu-toolhead-calibration.md) for the calibration procedure. Values themselves live in [`config/mmu/base/mmu_parameters.cfg`](../config/mmu/base/mmu_parameters.cfg) (which is NOT a Pi-side symlink, unlike other `mmu/base/*.cfg` files — see Known quirks).
 
 ## Additional temperature sensors

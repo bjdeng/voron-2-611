@@ -34,6 +34,7 @@ tar \
   --exclude='mmu-2*' \
   --exclude='__pycache__' \
   --exclude='./mmu.V3' \
+  --exclude='./HH-backups' \
   --exclude='*.old-[0-9]*' \
   -czhf /tmp/voron-pi-sync.tar.gz .
 REMOTE
