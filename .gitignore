@@ -32,6 +32,7 @@ config/.moonraker.conf.bkp
 
 # Happy Hare installer artifacts on the Pi (Pi-only; also excluded from deploy)
 config/mmu.V3/
+config/HH-backups/
 config/*.old-[0-9]*
 
 # Local working scratch

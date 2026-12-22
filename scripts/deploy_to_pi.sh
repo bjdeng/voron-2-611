@@ -369,6 +369,7 @@ check_no_pi_drift_all_files() {
     -path './ShakeTune_results' -o
     -path './ShakeTune_results/*' -o
     -path './mmu.V3' -o
+    -path './HH-backups' -o
     -path './*.old-[0-9]*'
   )
   local sym rel
@@ -516,6 +517,7 @@ build_rsync_excludes() {
   #   *.old-<timestamp>    — Happy Hare installer backups written on every
   #                         install.sh run: printer.cfg.old-*, moonraker.conf.old-*
   #                         and the whole mmu/ dir as mmu.old-*/.
+  #   HH-backups/        — where Happy Hare v4.3+ puts those backups.
   #
   # Plus the dynamic symlink list from discover_pi_symlinks (those are
   # symlinks pointing into upstream install dirs like ~/Happy-Hare/ and
@@ -532,6 +534,7 @@ build_rsync_excludes() {
     --exclude='/adxl_results/'
     --exclude='/ShakeTune_results/'
     --exclude='/mmu.V3/'
+    --exclude='/HH-backups/'
     --exclude='/*.old-[0-9]*'
   )
   RSYNC_EXCLUDES+=("${PI_SYMLINK_EXCLUDES[@]}")

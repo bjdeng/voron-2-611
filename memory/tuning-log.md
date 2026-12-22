@@ -4,6 +4,12 @@ Running record of calibration runs (input shaper, PID, pressure advance, flow, E
 
 ---
 
+## 2026-12-22: sync-feedback buffer travel
+
+Ben measured 7 mm full travel, with the tension switch tripping at the 3.5 mm midpoint. Set `buffer_maxrange` 12 → 7 and `buffer_range` 10 → 3.5. The old values were Happy Hare defaults. Not yet tested on a print, and the switch hasn't been checked by hand since the ERB v2 swap.
+
+---
+
 ## 2026-12-15: Blobifier, blobs sticking to the nozzle (PLA, gate 4)
 
 Bare purges with no print, nozzle at 205 °C, bed cold, Z tapped first. Ben judged each release by eye. `purge_spd` 400, `z_raise_exp` 0.85 and fan 0.3 unless noted.
@@ -51,7 +57,7 @@ Bare purges with no print, nozzle at 205 °C, bed cold, Z tapped first. Ben judg
 
 60 `MMU_SELECT` moves at 82 were clean. Filament through gate 5 was detected each time, after about 4.5 mm of slack. That is past HH's 4 mm limit for automatic recovery, so each one raised an error instead of unloading by itself. Not tested hot.
 
-**Gear stallguard: rejected.** Needed a local patch to Happy Hare to run at all. Free runs (40 mm × 3) were clean at SGTHRS 60 and 45 at 6 mm/s, and at 80 and 60 at 11 mm/s. Against the cold extruder gears at 11 mm/s, SGTHRS 80 missed the stop: motor 34.8 mm, encoder 17.5 mm. Stayed on the entry sensor. 30% gear current was not tried.
+**Gear stallguard: not adopted** (corrected 2026-12-22: the test below can't tell a missed stall from the drive gear slipping on the filament). Needed a local patch to Happy Hare to run at all. Free runs (40 mm × 3) were clean at SGTHRS 60 and 45 at 6 mm/s, and at 80 and 60 at 11 mm/s. Against the cold extruder gears at 11 mm/s, SGTHRS 80 missed the stop: motor 34.8 mm, encoder 17.5 mm. Stayed on the entry sensor. 30% gear current was not tried.
 
 **StealthChop on gear and selector at all speeds.** Feeds of 150 mm starting past the encoder measured 149.4–150.3 mm in both modes, 25–100 mm/s. Gate 5 reached the entry sensor at 100 mm/s twice (4 × 235 mm, then 940 mm in one move) with no stall. Over the full-length 80 mm/s retracts the encoder read about 2% short; there is no full-length SpreadCycle comparison.
 

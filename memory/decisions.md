@@ -4,6 +4,14 @@ Why things are the way they are. Use this to capture context that won't be obvio
 
 ---
 
+## 2026-12-22 — Happy Hare v4.3.0; StealthChop back to defaults
+
+**StealthChop thresholds back to HH defaults (gear 0, selector 100), Ben's call.** Supersedes 2026-12-15 below. All-speed StealthChop gave little audible benefit, gives up torque on a gear with a stall history, and had to be re-applied after every replace-mode install.
+
+**Gear touch is unproven rather than rejected.** The 2026-12-15 test can't tell a missed stall from the drive gear slipping on the filament. Still on the entry sensor.
+
+**v4.3.0 installed in replace mode;** all hardware overrides in `.mmu_config` carried over. Buffer travel set from Ben's measurement: 7 mm total, switch at 3.5 mm (`buffer_maxrange` 7, `buffer_range` 3.5; were defaults 12 and 10). Blobifier's purge volume calculation changed upstream and hasn't been checked on a print.
+
 ## 2026-12-15 — MMU gear in StealthChop; gear stallguard not used
 
 **StealthChop on the gear, Ben's call.** Supersedes the 2026-05-28 decision to leave the gear in SpreadCycle because StealthChop loses torque at load speeds. Gate 5 loaded the full bowden at 100 mm/s without stalling, but the other gates and a real print are untested. If the gear stalls on loads, set its `stealthchop_threshold` back to 0 first.
